@@ -3,28 +3,23 @@ NO = "NO"
 
 
 def solve(d: int, sum_time: int, time_ranges: list[tuple[int]]):
-    min_arr = []
-    left_arr = []
-    for t in time_ranges:
-        print(t)
-        sum_time -= t[0]
-        min_arr.append(t[0])
-        left_arr.append(t[1] - t[0])
-    if not sum_time:
-        print(YES)
-        print(" ".join(map(str, min_arr)))
-    elif sum_time < 0:
+    min_rng = [r[0] for r in time_ranges]
+    max_rng = [r[1] for r in time_ranges]
+
+    if sum_time < sum(min_rng) or sum_time > sum(max_rng):
         print(NO)
     else:
-        for i in range(d):
-            if sum_time > left_arr[i]:
-                sum_time -= left_arr[i]
-                min_arr[i] = left_arr[i]
-            else:
-                min_arr[i] += sum_time
-                sum_time = 0
-                print(YES)
-                print(" ".join(map(str, min_arr)))
+        bal_study = sum_time - sum(min_rng)
+        study_time = min_rng
+        ptr = 0
+        while bal_study > 0 and ptr < len(time_ranges):
+            cap = (max_rng[ptr] - min_rng[ptr])
+            extra = min(cap, bal_study)
+            study_time[ptr] += extra
+            bal_study -= extra
+            ptr+=1
+        print(YES)
+        print(*study_time, end="\n")
 
 
 if __name__ == "__main__":
