@@ -12,10 +12,7 @@ def solve(commands:list[str]) -> int:
         elif c.find(':') > 0 and c.find(':') < len(c):
             msg = c[c.find(':')+1:]
             total_traffic += (len(curr_members) * len(msg))
-        print(curr_members, total_traffic)
     return total_traffic
-
-
 
 
 
