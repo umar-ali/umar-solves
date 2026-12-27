@@ -10,12 +10,12 @@ class Memory:
 
 
     def __init__(self, size:int) -> None:
-        blocks: dict[int,mem_block] = dict()
+        self.blocks: dict[int,mem_block] = dict()
         self._size = size
         self._curr_cap = size
         self.last_id = 0
 
-    def find_free(self, x:int) -> bool:
+    def find_free(self, x:int) -> mem_block:
         if self._curr_cap < x:
             return EMPTY_BLOCK
         if len(self.blocks) < 1:
@@ -42,7 +42,7 @@ class Memory:
 
     def erase(self, idt:int) -> str:
         if idt in self.blocks and self.blocks[idt] != EMPTY_BLOCK:
-            self._curr_cap += self.blocks[idt].ed - self.blocks[idt].st
+            self._curr_cap += self.blocks[idt].ed - self.blocks[idt].st + 1
             del self.blocks[idt]
             return
         return ILL
@@ -64,6 +64,7 @@ class MemSys:
     def __init__(self, size:int):
         self._mem = Memory(size)
 
+
     def get_commands_and_apply(self, total_commands):
         for _ in range(total_commands):
             cmd = input()
@@ -80,9 +81,16 @@ class MemSys:
             out = self._mem.erase(int(x))
             if out is not None:
                 print(out)
+     
+    def apply_commands(self, cmds):
+        for c in cmds:
+            self.apply(c)
+
 
 if __name__ =="__main__":
     t,m = tuple(map(int, input().split()))
     mem_sys = MemSys(m)
-    mem_sys.get_commands_and_apply(t)
+    #mem_sys.get_commands_and_apply(t)
+    cmds = [input() for _ in range(t)]
+    mem_sys.apply_commands(cmds)
         
